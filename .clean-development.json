@@ -1,8 +1,30 @@
 {
   "$schema": "https://raw.githubusercontent.com/magrathean-uk/clean-development/main/schemas/project-config.schema.json",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "enabled": true,
-  "tools": {
-    "cargo": true
+  "buildDirs": [
+    "target"
+  ],
+  "lanes": {
+    "check": {
+      "host": "linux",
+      "cmd": "./scripts/check.sh",
+      "reason": "Rust server: cargo check, fmt, clippy, test"
+    },
+    "migrate-test": {
+      "host": "linux",
+      "cmd": "./scripts/migrate-test.sh",
+      "reason": "Needs throwaway PostgreSQL _test database; Linux with Postgres service"
+    },
+    "pg-integration": {
+      "host": "linux",
+      "cmd": "cargo test --all-features -- --ignored --test-threads=1",
+      "reason": "CI runs ignored PG-required tests against Postgres 18"
+    },
+    "build-linux-musl": {
+      "host": "linux",
+      "cmd": "./scripts/build-linux-musl.sh",
+      "reason": "Linux musl release target for the server"
+    }
   }
 }
